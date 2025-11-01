@@ -1,0 +1,31 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light/Dark Mode Toggle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* กำหนด transition ให้สลับโหมดนุ่มนวล */
+    html {
+      transition: background-color 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+<body class="bg-white text-black dark:bg-gray-900 dark:text-white transition-colors">
+
+  <div class="flex items-center justify-center h-screen">
+    <button id="toggleMode" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-black dark:text-white rounded">
+      สลับโหมด
+    </button>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleMode');
+    toggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+
+</body>
+</html>
